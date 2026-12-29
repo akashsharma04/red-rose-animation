@@ -1,53 +1,40 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ammu — Rose Written in Light</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#08040b"><title>Ammu — A Rose Made of Words</title>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#07040a;color:#ffe5ef;font-family:Georgia,serif}body{background:radial-gradient(ellipse at 50% 42%,#280b1b,#09050b 72%)}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-.top{position:fixed;top:22px;left:0;right:0;text-align:center;color:#dba6bb;font:10px system-ui;letter-spacing:.3em;text-transform:uppercase;pointer-events:none}
-.copy{position:fixed;bottom:7vh;left:0;right:0;text-align:center;pointer-events:none}.eyebrow{font:11px system-ui;letter-spacing:.32em;text-transform:uppercase;color:#dca2b5}h1{font-size:clamp(36px,7vw,70px);font-weight:normal;letter-spacing:.12em;margin:8px 0;color:#ffe4ee;text-shadow:0 0 22px #ff4d93,0 0 50px #a21e54}.sub{font:12px system-ui;letter-spacing:.14em;color:#cda8b7}
-button{position:fixed;bottom:22px;right:22px;border:1px solid #8c3a5b;background:#2b1020;color:#f7c8d9;border-radius:30px;padding:11px 18px;font:11px system-ui;letter-spacing:.1em;cursor:pointer}
-#loading{position:fixed;top:50%;left:0;right:0;text-align:center;color:#f5c6d8;font:12px system-ui;letter-spacing:.12em}
-@media(max-width:600px){.copy{bottom:9vh}.top{top:18px;font-size:9px}button{bottom:14px;right:14px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08040b;color:#ffe7ef;font-family:Georgia,serif}canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}.top{position:fixed;top:22px;left:0;right:0;text-align:center;font:10px system-ui;letter-spacing:.3em;color:#d9a1b7;text-transform:uppercase;pointer-events:none}.copy{position:fixed;bottom:6vh;left:0;right:0;text-align:center;pointer-events:none}.eyebrow{font:11px system-ui;letter-spacing:.32em;color:#dca2b5;text-transform:uppercase}h1{font-size:clamp(34px,7vw,66px);font-weight:normal;letter-spacing:.12em;margin:8px 0;color:#ffe4ee;text-shadow:0 0 22px #ff4d93,0 0 50px #a21e54}.sub{font:12px system-ui;letter-spacing:.14em;color:#cda8b7}button{position:fixed;right:20px;bottom:20px;border:1px solid #8c3a5b;background:#2b1020;color:#f7c8d9;border-radius:30px;padding:11px 18px;font:11px system-ui;letter-spacing:.1em;cursor:pointer}@media(max-width:600px){.copy{bottom:8vh}.top{top:17px;font-size:9px}button{right:14px;bottom:14px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head><body>
-<div id="loading">Writing a rose with Ammu…</div><div class="top">A little love, made of light</div><div class="copy"><div class="eyebrow">For someone special</div><h1>Ammu</h1><div class="sub">You make ordinary moments bloom.</div></div><button id="replay">REPLAY BLOOM ✦</button>
+<div class="top">A little love, written in her name</div><div class="copy"><div class="eyebrow">For someone special</div><h1>Ammu</h1><div class="sub">You make ordinary moments bloom.</div></div><button id="replay">REPLAY BLOOM ✦</button>
 <script type="module">
-import * as THREE from 'three';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
-import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
-import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
-import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-// Reference-inspired: words are textured onto curved 3D geometry and revealed by shader timing.
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(2,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.domElement.style.cssText='position:fixed;inset:0;width:100%;height:100%;touch-action:none';document.body.appendChild(renderer.domElement);
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x08040a);scene.fog=new THREE.FogExp2(0x180914,.045);
-const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,100);camera.position.set(0,0,10);
-const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.15,0);controls.autoRotate=true;controls.autoRotateSpeed=.45;controls.enableDamping=true;
-scene.add(new THREE.AmbientLight(0xffc0d8,1.4));const light=new THREE.PointLight(0xff347b,3,20);light.position.set(2,3,4);scene.add(light);const fill=new THREE.PointLight(0xffa8c8,1.5,18);fill.position.set(-3,-2,2);scene.add(fill);
-const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.8,.45,.25));composer.addPass(new OutputPass());
-// Create a reusable word texture atlas, just like the Christmas-tree source.
-const atlas=document.createElement('canvas');atlas.width=512;atlas.height=128;const ac=atlas.getContext('2d');ac.clearRect(0,0,512,128);ac.fillStyle='#fff';ac.font='bold 90px Georgia, serif';ac.textBaseline='middle';ac.fillText('Ammu',12,66);const tex=new THREE.CanvasTexture(atlas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
-const phraseAspect=ac.measureText('Ammu').width/100;
-const uniforms={uTime:{value:0},uMap:{value:tex},uGreen:{value:0}};
-const vertex=`attribute float aStart;varying vec2 vUv;varying float vStart;void main(){vUv=uv;vStart=aStart;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`;
-const fragment=`uniform sampler2D uMap;uniform float uTime;uniform float uGreen;varying vec2 vUv;varying float vStart;void main(){float alpha=texture2D(uMap,vUv).a;if(alpha<.12||uTime<vStart)discard;float reveal=smoothstep(vStart,vStart+.45,uTime);vec3 rose=vec3(.95,.23,.48)+vec3(.4,.12,.24)*sin(uTime*2.0+vStart);vec3 leaf=vec3(.12,.55,.22)+vec3(.08,.18,.05)*sin(uTime+vStart);vec3 c=mix(rose,leaf,uGreen);gl_FragColor=vec4(c,alpha*reveal);}`;
-const mat=new THREE.ShaderMaterial({uniforms,vertexShader:vertex,fragmentShader:fragment,transparent:true,side:THREE.DoubleSide,depthWrite:false});
-let wordMeshes=[],begin=performance.now();
-function wordOnCurve(points,size,delay,isGreen=false){const curve=new THREE.CatmullRomCurve3(points),len=curve.getLength(),count=Math.max(12,Math.floor(len/(size*phraseAspect*.7))),frames=curve.computeFrenetFrames(count,false),positions=[],uv=[],starts=[],indices=[];
-for(let i=0;i<count;i++){const t=i/count,p=curve.getPointAt(t),normal=frames.normals[i],binormal=frames.binormals[i],w=size*phraseAspect,h=size,base=positions.length/3;
-for(let j=0;j<4;j++){let u=(j===1||j===2)?1:0,v=(j>=2)?1:0;const q=p.clone().addScaledVector(normal,(u-.5)*w).addScaledVector(binormal,(v-.5)*h);positions.push(q.x,q.y,q.z);uv.push(u,v);starts.push(delay+len*t)}
-indices.push(base,base+1,base+2,base,base+2,base+3)}
-const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('aStart',new THREE.Float32BufferAttribute(starts,1));g.setIndex(indices);const localMat=mat.clone();localMat.uniforms={...uniforms,uGreen:{value:isGreen?1:0}};const m=new THREE.Mesh(g,localMat);scene.add(m);wordMeshes.push(m)}
-// Petal forms: spiral inner petals plus five broad outer rings, every stroke literally says Ammu.
-const petalCount=29;for(let i=0;i<petalCount;i++){const ring=Math.floor(i/7),a=i*2.399,rad=.22+ring*.28,wide=.38+ring*.13,height=.7+ring*.16;
-const cx=Math.cos(a)*rad,cy=Math.sin(a)*rad*.78;
-const pts=[new THREE.Vector3(cx,cy,ring*.025),new THREE.Vector3(cx+Math.cos(a)*wide*.45,cy+height*.25,ring*.03),new THREE.Vector3(cx+Math.cos(a+1.1)*wide,cy+height*.7,ring*.04),new THREE.Vector3(cx+Math.cos(a+2.1)*wide*.45,cy+height*.45,ring*.02),new THREE.Vector3(cx,cy,ring*.025)];
-wordOnCurve(pts,.105,i*.16);}
- // Word-written stem and curved leaves
-wordOnCurve([new THREE.Vector3(0,-.6,0),new THREE.Vector3(-.06,-1.3,0),new THREE.Vector3(.05,-2.1,0),new THREE.Vector3(-.02,-3.2,0)],.12,2.2,true);
-for(const side of [-1,1]){const s=side;wordOnCurve([new THREE.Vector3(0,-1.45,0),new THREE.Vector3(s*.45,-1.35,.05),new THREE.Vector3(s*.9,-1.05,.08),new THREE.Vector3(s*1.15,-.8,0),new THREE.Vector3(s*.55,-1.12,0)],.095,2.8+side*.1,true);wordOnCurve([new THREE.Vector3(0,-2.05,0),new THREE.Vector3(s*.5,-2.0,.04),new THREE.Vector3(s*.85,-1.75,.05),new THREE.Vector3(s*1.0,-1.6,0)],.09,3.2,true);}
-const dustN=800,dustPos=new Float32Array(dustN*3);for(let i=0;i<dustN;i++)dustPos.set([(Math.random()-.5)*7,(Math.random()-.5)*7,(Math.random()-.5)*4],i*3);const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dustPos,3));scene.add(new THREE.Points(dg,new THREE.PointsMaterial({color:0xffb6d1,size:.025,transparent:true,opacity:.7,blending:THREE.AdditiveBlending})));
-document.getElementById('loading').style.display='none';
-function animate(now){requestAnimationFrame(animate);uniforms.uTime.value=(now-begin)/1000;controls.update();composer.render()}requestAnimationFrame(animate);
-document.getElementById('replay').onclick=()=>{begin=performance.now();controls.autoRotate=true};
+import * as THREE from 'three';import{OrbitControls}from'three/addons/controls/OrbitControls.js';import{EffectComposer}from'three/addons/postprocessing/EffectComposer.js';import{RenderPass}from'three/addons/postprocessing/RenderPass.js';import{UnrealBloomPass}from'three/addons/postprocessing/UnrealBloomPass.js';import{OutputPass}from'three/addons/postprocessing/OutputPass.js';
+// Text atlas + curve-laid 3D word meshes, following the Christmas Tree Sentences reference.
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(1.8,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.domElement.style.cssText='position:fixed;inset:0;width:100%;height:100%;touch-action:none';document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x08040b);scene.fog=new THREE.FogExp2(0x160814,.035);const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);camera.position.set(0,.2,11.5);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,-.1,0);controls.autoRotate=true;controls.autoRotateSpeed=.35;controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xffd5e4,0x12321d,1.5));const pink=new THREE.PointLight(0xff2c76,3.4,20);pink.position.set(2,3,4);scene.add(pink);const greenLight=new THREE.PointLight(0x4cff86,1.5,12);greenLight.position.set(-2,-2,2);scene.add(greenLight);
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.75,.45,.24));composer.addPass(new OutputPass());
+const atlas=document.createElement('canvas');atlas.width=512;atlas.height=128;const ac=atlas.getContext('2d');ac.font='bold 94px Georgia,serif';ac.textBaseline='middle';ac.fillStyle='#fff';ac.fillText('Ammu',10,65);const tex=new THREE.CanvasTexture(atlas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;const aspect=ac.measureText('Ammu').width/100;
+const u={time:{value:0},map:{value:tex}};
+const vs=`attribute float aReveal;varying vec2 vUv;varying float vReveal;void main(){vUv=uv;vReveal=aReveal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const fs=`uniform sampler2D map;uniform float time;varying vec2 vUv;varying float vReveal;void main(){float a=texture2D(map,vUv).a;if(a<.1||time<vReveal)discard;float f=smoothstep(vReveal,vReveal+.32,time);gl_FragColor=vec4(1.,1.,1.,a*f);}`;
+function makeMat(color,glow){return new THREE.ShaderMaterial({uniforms:{time:u.time,map:u.map},vertexShader:vs,fragmentShader:fs,transparent:true,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending,defines:{},onBeforeCompile:sh=>{sh.fragmentShader=sh.fragmentShader.replace('gl_FragColor=vec4(1.,1.,1.,a*f);',`gl_FragColor=vec4(${color},a*f);`)}})}
+const redMat=makeMat('vec3(1.0,0.20,0.42)',true),roseMat=makeMat('vec3(1.0,0.38,0.58)',true),greenMat=makeMat('vec3(0.20,0.95,0.38)',true),deepGreen=makeMat('vec3(0.08,0.55,0.24)',true);
+let all=[],start=performance.now();
+function pathWord(points,size,delay,material,repeatDensity=1){const c=new THREE.CatmullRomCurve3(points),len=c.getLength(),count=Math.max(18,Math.floor(len/(size*aspect*.48)*repeatDensity)),frames=c.computeFrenetFrames(count,false),pos=[],uv=[],reveal=[],idx=[];
+for(let i=0;i<count;i++){const t=i/count,p=c.getPointAt(t),n=frames.normals[i],b=frames.binormals[i],w=size*aspect,h=size,base=pos.length/3;for(let j=0;j<4;j++){const x=(j===1||j===2)?1:0,y=j>=2?1:0,q=p.clone().addScaledVector(n,(x-.5)*w).addScaledVector(b,(y-.5)*h);pos.push(q.x,q.y,q.z);uv.push(x,y);reveal.push(delay+len*t*.7)}idx.push(base,base+1,base+2,base,base+2,base+3)}
+const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('aReveal',new THREE.Float32BufferAttribute(reveal,1));g.setIndex(idx);const m=new THREE.Mesh(g,material);scene.add(m);all.push(m)}
+// Rose is layered as a volumetric spiral: outer broad petals, middle curled petals, tight inner cup.
+// Each petal has multiple curved word-lines across its surface, not a single outline.
+function petal(layer,index,total){const a=index/total*Math.PI*2+layer*.47;const radius=.18+layer*.23;const len=.85+layer*.16,width=.42+layer*.13;const base=new THREE.Vector3(Math.cos(a)*radius,Math.sin(a)*radius*.72,layer*.11);
+for(let row=0;row<7;row++){const v=row/6-.5,arc=(v*v)*.48,points=[];for(let k=0;k<6;k++){let t=k/5;let radial=radius+len*t;let theta=a+arc+(t-.5)*(.68+layer*.08);let lift=.12+Math.sin(t*Math.PI)*.38+layer*.10;let lateral=v*width*Math.sin(t*Math.PI*.85);points.push(new THREE.Vector3(Math.cos(theta)*radial+Math.cos(a+Math.PI/2)*lateral,Math.sin(theta)*radial*.72+Math.sin(a+Math.PI/2)*lateral,lift+layer*.08+Math.sin(t*Math.PI)*.12));}pathWord(points,.062+layer*.003,layer*.32+row*.035,layer<2?redMat:roseMat,1.25)}}
+for(let l=0;l<5;l++){let n=l===0?8:l===1?10:l===2?12:l===3?14:16;for(let i=0;i<n;i++)petal(l,i,n)}
+// Green word-ribbons build a thick, gently twisting stem; dozens of parallel word strands give it volume.
+for(let strand=0;strand<12;strand++){let a=strand/12*Math.PI*2,pts=[];for(let i=0;i<9;i++){let t=i/8,y=-.35-3.15*t,r=.08+Math.sin(t*Math.PI)*.055;pts.push(new THREE.Vector3(Math.cos(a)*r+Math.sin(t*3)*.035,y,Math.sin(a)*r))}pathWord(pts,.105,2.4+strand*.015,greenMat,1.5)}
+// Two long leaves each made from dense curved Ammu rows, with deep-green center veins.
+for(let side of [-1,1]){for(let row=0;row<12;row++){let v=row/11-.5,pts=[];for(let k=0;k<8;k++){let t=k/7,x=side*(.08+1.32*t),y=-1.35+(.58*t)-Math.abs(v)*.42+Math.sin(t*Math.PI)*.22,z=.12+Math.sin(t*Math.PI)*.22+v*.36;pts.push(new THREE.Vector3(x,y,z))}pathWord(pts,.075,3.2+row*.025,greenMat,1.4)}let vein=[new THREE.Vector3(0,-1.4,.1),new THREE.Vector3(side*.45,-1.18,.2),new THREE.Vector3(side*.9,-.98,.2),new THREE.Vector3(side*1.35,-.9,.1)];pathWord(vein,.12,3.3,deepGreen,1.6)}
+// A curled green calyx underneath the bloom, and subtle word-made sepals.
+for(let i=0;i<7;i++){let a=i/7*Math.PI*2;pathWord([new THREE.Vector3(0,-.35,0),new THREE.Vector3(Math.cos(a)*.28,-.48,.1),new THREE.Vector3(Math.cos(a)*.58,-.7,.08),new THREE.Vector3(Math.cos(a)*.8,-.82,0)],.09,2.7,deepGreen,1.2)}
+// ambient sparkle particles
+const N=1000,p=new Float32Array(N*3);for(let i=0;i<N;i++)p.set([(Math.random()-.5)*7,(Math.random()-.5)*8,(Math.random()-.5)*4],i*3);const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(p,3));scene.add(new THREE.Points(dg,new THREE.PointsMaterial({color:0xffa8cb,size:.025,transparent:true,opacity:.7,blending:THREE.AdditiveBlending})));
+function animate(now){requestAnimationFrame(animate);u.time.value=(now-start)/1000;controls.update();composer.render()}requestAnimationFrame(animate);document.getElementById('replay').onclick=()=>{start=performance.now();controls.autoRotate=true};
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight)});
 </script></body></html>
